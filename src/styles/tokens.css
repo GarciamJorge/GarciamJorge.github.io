@@ -1,0 +1,72 @@
+/* Design tokens: every color, font, and size the site uses.
+   Change a value here and it updates everywhere.
+
+   Palette: Purple + Gold + White + Black (7 + 11 + 11 + 11 = 40, which
+   reduces to 4). Contrast ratios are against white.
+     Deep purple #4C1D95 (10.95:1)  name, headings, nav, links
+     Mid purple  #6B21A8 (8.72:1)   filter chips, tags, buttons
+     Dark gold   #8A6A00 (5.07:1)   small accents only: badges, dates,
+                                    the active filter underline
+     Ink         #111418 (18.47:1)  body text
+     White       #FFFFFF            background
+   Don't swap in goldenrod #B8860B: it fails contrast (3.25:1). */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f8f6fc;      /* featured card, dialog */
+  --tint: #f1ebfa;         /* tags, active filter */
+  --ink: #111418;          /* body text */
+  --muted: #4b5060;        /* secondary text */
+  --heading: #4c1d95;      /* deep purple */
+  --accent: #6b21a8;       /* mid purple */
+  --accent-hover: #4c1d95;
+  --on-accent: #ffffff;
+  --gold: #8a6a00;         /* dark gold */
+  --line: #e6e0f0;         /* dividers and card borders */
+  --plant: #e3d9f3;        /* hero field dots */
+  --backdrop: rgb(17 20 24 / 0.55);
+
+  /* Barlow was drawn from California highway signs and plates. */
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+
+  /* Type scale (perfect fourth, 1.333) */
+  --step--1: 0.9375rem;
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: 2rem;
+  --step-3: 2.667rem;
+  --step-4: 3.556rem;
+
+  --measure: 62ch;
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(4rem, 9vw, 7rem);
+
+  /* Every corner is rounded: no 90° angles anywhere. */
+  --radius-s: 12px;        /* images */
+  --radius-m: 18px;        /* cards */
+  --radius-l: 24px;        /* dialog */
+  --radius-pill: 999px;    /* buttons, chips, tags, badges */
+
+  color-scheme: light;
+}
+
+/* Dark theme: the same purple and gold on black. */
+[data-theme="dark"] {
+  --bg: #111418;
+  --surface: #191d24;
+  --tint: #241d36;
+  --ink: #f3f1f8;
+  --muted: #b3b6c2;
+  --heading: #c4b5fd;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --on-accent: #ffffff;
+  --gold: #e3b341;
+  --line: #2b3039;
+  --plant: #2f2942;
+  --backdrop: rgb(4 5 7 / 0.7);
+
+  color-scheme: dark;
+}

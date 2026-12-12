@@ -49,14 +49,14 @@ export const projects = [
     problem:
       "The CUE team wanted a chatbot that answers from a large PDF archive of posts instead of the model's general knowledge.",
     built:
-      "An end-to-end retrieval-augmented generation (RAG) pipeline as a Flask module. A parser splits the PDF into timestamped records, OpenAI embeddings go into a ChromaDB vector store, and each question retrieves the closest records and passes them to GPT-4o-mini to write the answer. Built on the OpenAI API directly, without LangChain.",
+      "An end-to-end retrieval-augmented generation (RAG) pipeline as a Flask module. It pulls records from a MongoDB database, retrieves the ones most relevant to each question, and passes them to AI models to write the chat's answer.",
     result: "1,669 timestamped records indexed and searchable inside the CUE-AI backend.",
     details: [
       "The pipeline runs in separate steps: prepare the data, populate the database, and query it. Switching the source from plain text to structured JSON let each record keep its timestamp as vector metadata, and the query step passes that metadata to the model along with each retrieved record.",
     ],
     highlights: [],
     image: "images/cuefacts.svg",
-    technologies: ["Python", "Flask", "ChromaDB", "OpenAI embeddings", "GPT-4o-mini"],
+    technologies: ["Python", "Flask", "OpenAI embeddings", "MongoDB", "AI models"],
     repository: "",
     live: "",
   },
@@ -70,12 +70,12 @@ export const projects = [
     problem:
       "I wanted research and school agents that answer from my own library of large PDF archives, where many pages are screenshots instead of text.",
     built:
-      "An orchestrator agent (Claude Code) that routes tasks to research and school subagents. The research agent searches a ChromaDB collection and cites every source. The ingest pipeline picks text extraction or OCR page by page, splits on post boundaries, and logs progress in SQLite so interrupted runs resume.",
-    result: "8,871 records from six archives (about 190 MB in all), with zero duplicates across re-runs.",
+      "An orchestrator agent that routes tasks to research and school subagents. The research agent searches a ChromaDB collection and cites every source. The ingest pipeline picks text extraction or OCR page by page, splits on post boundaries, and logs progress in SQLite so interrupted runs resume.",
+    result: "One system that answers questions about my research archives with cited sources and keeps track of coursework and deadlines for my Fall 2026 classes.",
     details: [],
     highlights: [],
     image: "images/foundation22.svg",
-    technologies: ["Python", "Claude Code", "ChromaDB", "PyMuPDF", "Tesseract OCR", "SQLite"],
+    technologies: ["Python", "ChromaDB", "PyMuPDF", "Tesseract OCR", "SQLite"],
     repository: "",
     live: "",
   },

@@ -72,6 +72,6 @@ export const certifications = [
     name: "FinTech Certificate",
     issuer: "UC Berkeley",
     period: "2023–2024",
-    note: "Python, machine learning, and time-series forecasting.",
+    note: "Python, unsupervised learning, time-series forecasting, supervised learning, neural networks and deep learning, algorithmic trading, and robo-advisors.",
   },
 ];
